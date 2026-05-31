@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Para Minha Namorada</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@200;300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            background: #0d0d1a;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            color: #fff;
+        }
+
+        /* ===== FUNDO ===== */
+        .gradient-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            background: 
+                radial-gradient(ellipse at 15% 50%, rgba(255, 20, 147, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 20%, rgba(255, 105, 180, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 85%, rgba(138, 43, 226, 0.04) 0%, transparent 50%),
+                #0d0d1a;
+        }
+
+        /* ===== PARTÍCULAS ===== */
+        #particles-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ===== CONTEÚDO ===== */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            gap: 30px;
+        }
+
+        /* ===== CARD PRINCIPAL ===== */
+        .hero-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 182, 193, 0.08);
+            border-radius: 32px;
+            padding: 50px 45px 40px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            overflow: visible;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                0 0 80px rgba(255, 105, 180, 0.03),
+                inset 0 1px 0 rgba(255, 255, 255, 0.03);
+        }
+
+        /* ===== CASINHA 3D FLUTUANTE ===== */
+        .cupid-wrapper {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            animation: houseFloat 4s ease-in-out infinite;
+        }
+
+        .cupid-wrapper img {
+            width: 180px;
+            height: auto;
+            filter: drop-shadow(0 15px 40px rgba(255, 105, 180, 0.4));
+        }
+
+        @keyframes houseFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0px) rotate(-1deg); }
+            50% { transform: translateX(-50%) translateY(-15px) rotate(1deg); }
+        }
+
+        /* ===== TÍTULO ===== */
+        .title-area {
+            text-align: center;
+            margin-top: 70px;
+            margin-bottom: 8px;
+        }
+
+        .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 52px;
+            color: #ffb6c1;
+            text-shadow: 0 0 30px rgba(255, 182, 193, 0.3);
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            font-weight: 300;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .divider {
+            width: 50px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ff69b4, transparent);
+            margin: 0 auto 25px;
+        }
+
+        /* ===== MENSAGEM ===== */
+        .message {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .message span {
+            color: #ffb6c1;
+            font-weight: 500;
+        }
+
+        /* ===== CONTADOR ===== */
+        .timer-section {
+            background: rgba(255, 105, 180, 0.04);
+            border: 1px solid rgba(255, 105, 180, 0.08);
+            border-radius: 24px;
+            padding: 22px 20px;
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .timer-label {
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+        }
+
+        .timer-display {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .timer-unit {
+            text-align: center;
+        }
+
+        .timer-value {
+            font-size: 40px;
+            font-weight: 600;
+            color: #ffb6c1;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 0 20px rgba(255, 182, 193, 0.2);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .timer-name {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.35);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 6px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+        }
+
+        /* ===== BOTÃO ===== */
+        .btn-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .main-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            text-decoration: none;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 
+                0 8px 30px rgba(196, 69, 105, 0.35),
+                0 0 50px rgba(255, 107, 157, 0.1);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .main-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .main-btn:hover::before {
+            left: 100%;
+        }
+
+        .main-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 15px 40px rgba(196, 69, 105, 0.45),
+                0 0 60px rgba(255, 107, 157, 0.15);
+        }
+
+        .main-btn svg {
+            width: 18px; height: 18px;
+            fill: currentColor;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.25);
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-family: 'Inter', sans-serif;
+            margin-top: 30px;
+        }
+
+        .footer .heart-beat {
+            display: inline-block;
+            animation: footerHeart 1.2s ease-in-out infinite;
+        }
+
+        @keyframes footerHeart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* ===== ROSAS DECORAÇÃO ===== */
+        .roses-decoration {
+            position: absolute;
+            bottom: -50px;
+            right: -40px;
+            width: 120px;
+            z-index: 20;
+            animation: roseFloat 5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .roses-decoration img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 5px 20px rgba(255, 20, 147, 0.2));
+        }
+
+        @keyframes roseFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        /* ===== SEÇÃO NOSSO FUTURO ===== */
+        .future-section {
+            max-width: 500px;
+            width: 100%;
+            margin-top: 10px;
+            position: relative;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .future-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(180deg, #ffb6c1 0%, #ffc0cb 30%, #ffe4e1 60%, #fff0f5 100%);
+            z-index: 0;
+        }
+
+        .future-bg::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 182, 193, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 240, 245, 0.2) 0%, transparent 70%);
+        }
+
+        .future-stars {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .future-content {
+            position: relative;
+            z-index: 2;
+            padding: 40px 30px;
+        }
+
+        .future-photo {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 40px rgba(196, 69, 105, 0.2);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .future-photo img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .future-photo:hover img {
+            transform: scale(1.03);
+        }
+
+        .future-photo-caption {
+            text-align: center;
+            font-family: 'Great Vibes', cursive;
+            font-size: 20px;
+            color: #c44569;
+            margin-top: 10px;
+            text-shadow: 0 2px 10px rgba(196, 69, 105, 0.15);
+        }
+
+        .future-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 36px;
+            color: #c44569;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(196, 69, 105, 0.2);
+        }
+
+        .future-body {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            color: #8b4513;
+            line-height: 1.9;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .future-body p { margin-bottom: 12px; }
+        .future-body strong { color: #c44569; font-weight: 600; }
+
+        .future-signature {
+            margin-top: 20px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 24px;
+            color: #c44569;
+            text-align: center;
+        }
+
+        /* ===== SEÇÃO CARTAS ===== */
+        .letters-section {
+            max-width: 500px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .letters-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-left: 5px;
+        }
+
+        .letters-header img {
+            width: 50px;
+            height: auto;
+            filter: drop-shadow(0 5px 15px rgba(255, 105, 180, 0.3));
+            animation: mailboxWiggle 3s ease-in-out infinite;
+        }
+
+        @keyframes mailboxWiggle {
+            0%, 100% { transform: rotate(0deg); }
+            10% { transform: rotate(-5deg); }
+            20% { transform: rotate(5deg); }
+            30% { transform: rotate(0deg); }
+        }
+
+        .letters-title { font-family: 'Great Vibes', cursive; font-size: 32px; color: #ffb6c1; }
+        .letters-subtitle { color: rgba(255, 255, 255, 0.4); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; font-family: 'Inter', sans-serif; font-weight: 300; }
+        .letters-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+
+        .letter-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 182, 193, 0.06);
+            border-radius: 20px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 182, 193, 0.15);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 105, 180, 0.05);
+        }
+
+        .letter-icon { font-size: 36px; margin-bottom: 10px; display: block; filter: drop-shadow(0 5px 10px rgba(255, 105, 180, 0.2)); }
+        .letter-title { font-size: 13px; font-weight: 600; color: #ffb6c1; margin-bottom: 6px; }
+        .letter-preview { font-size: 11px; color: rgba(255, 255, 255, 0.45); line-height: 1.5; }
+        .letter-date { font-size: 10px; color: rgba(255, 255, 255, 0.25); margin-top: 10px; letter-spacing: 1px; }
+
+        /* ===== CADEADOS ===== */
+        .padlocks-decoration {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 5;
+            animation: padlockSwing 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .padlocks-decoration img {
+            width: 80px;
+            height: auto;
+            filter: drop-shadow(0 5px 15px rgba(255, 20, 147, 0.2));
+        }
+
+        @keyframes padlockSwing {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 600px) {
+            .hero-card { padding: 40px 25px 30px; border-radius: 24px; }
+            .title { font-size: 40px; }
+            .cupid-wrapper { top: -70px; }
+            .cupid-wrapper img { width: 140px; }
+            .title-area { margin-top: 60px; }
+            .timer-display { gap: 25px; }
+            .timer-value { font-size: 32px; }
+            .roses-decoration { width: 90px; bottom: -30px; right: -20px; }
+            .letters-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gradient-bg"></div>
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="main-container">
+        
+        <div class="hero-card">
+            <div class="cupid-wrapper">
+                <img src="186916.jpg" alt="Nossa Casinha">
+            </div>
+
+            <div class="title-area">
+                <h1 class="title">Para Meu Amor</h1>
+                <div class="subtitle">Eternamente Seu</div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="message">
+                "Desde que você entrou na minha vida, todos os dias ganharam um novo significado. Este é o nosso pequeno espaço no mundo."
+            </div>
+
+            <div class="timer-section">
+                <div class="timer-label">Tempo Juntos</div>
+                <div class="timer-display">
+                    <div class="timer-unit">
+                        <div class="timer-value" id="days">00</div>
+                        <div class="timer-name">Dias</div>
+                    </div>
+                    <div class="timer-unit">
+                        <div class="timer-value" id="hours">00</div>
+                        <div class="timer-name">Horas</div>
+                    </div>
+                    <div class="timer-unit">
+                        <div class="timer-value" id="minutes">00</div>
+                        <div class="timer-name">Minutos</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button class="main-btn">
+                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    Nosso Álbum
+                </button>
+            </div>
+
+            <div class="roses-decoration">
+                <img src="SUA_IMAGEM_AQUI_ROSAS" alt="Rosas">
+            </div>
+        </div>
+
+        <div class="future-section">
+            <div class="future-bg"></div>
+            <div class="future-content">
+                <div class="future-title">Nosso Futuro</div>
+                <div class="future-photo">
+                    <img src="SUA_IMAGEM_AQUI_FOTO_DO_CASAL" alt="Nossa Foto Principal">
+                    <div class="future-photo-caption">Você & Eu</div>
+                </div>
+                <div class="future-body">
+                    <p>Olho para o nosso futuro e vejo as coisas mais lindas acontecendo. Cada plano ao seu lado é uma certeza de felicidade.</p>
+                </div>
+                <div class="future-signature">Com amor...</div>
+            </div>
+        </div>
+
+        <div class="letters-section">
+            <div class="letters-header">
+                <img src="SUA_IMAGEM_AQUI_CAIXA_DE_CORREIO" alt="Cartas">
+                <div>
+                    <div class="letters-title">Minhas Cartas</div>
+                    <div class="letters-subtitle">Para ler com calma</div>
+                </div>
+            </div>
+
+            <div class="letters-grid">
+                <div class="letter-card">
+                    <span class="letter-icon">💌</span>
+                    <div class="letter-title">Carta Antiga</div>
+                    <div class="letter-preview">Lembra do nosso primeiro dia? Eu estava...</div>
+                    <div class="letter-date">RELEMBRAR</div>
+                </div>
+                <div class="letter-card">
+                    <span class="letter-icon">✨</span>
+                    <div class="letter-title">Para o Futuro</div>
+                    <div class="letter-preview">Escrevo isso pensando em onde estaremos...</div>
+                    <div class="letter-date">ABRIR</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="padlocks-decoration">
+            <img src="SUA_IMAGEM_AQUI_CADEADO" alt="Cadeado do Amor">
+        </div>
+
+        <div class="footer">
+            Feito com <span class="heart-beat">❤️</span> para você
+        </div>
+
+    </div>
+
+</body>
+</html>
